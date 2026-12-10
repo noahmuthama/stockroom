@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getSavedTheme, saveTheme } from "../../utils/theme";
@@ -90,44 +89,37 @@ const Icon = ({ name, className = '' }) => (
 )
 
 export default function AccessPage() {
-  // Always start in Light Mode
- const [dark, setDark] = useState(
-  () => getSavedTheme() === "dark"
-);
+  const [dark, setDark] = useState(() => getSavedTheme() === "dark");
 
-useEffect(() => {
-  saveTheme(dark ? "dark" : "light");
-}, [dark]);
+  useEffect(() => {
+    saveTheme(dark ? "dark" : "light");
+  }, [dark]);
 
-  const navLink =
-    'text-[12px] text-[#655e55] dark:text-[#c4b9aa] hover:text-[#87320d] dark:hover:text-[#edaa82] transition-colors'
+  const navLink = `text-sm ${muted} hover:text-[#87320d] dark:hover:text-[#edaa82]`
+  const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6'
+  const h2 = 'text-xl sm:text-2xl font-bold tracking-tight'
+  const line = 'border-[#e8dfd3] dark:border-[#403a32]'
+  const solidBtn =
+    'inline-flex items-center justify-center gap-2 rounded-full bg-[#87320d] font-semibold text-white transition-colors hover:bg-[#692607]'
 
-  const primaryBtn =
-    'inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 rounded-full bg-[#87320d] text-white text-[12px] font-semibold hover:bg-[#692607] transition-colors'
+  const contactHref = (value) => {
+    if (value.includes('@')) return `mailto:${value}`
+    if (value.startsWith('+')) return `tel:${value.replaceAll(' ', '')}`
+    return null
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf7f0] text-[#24201b] dark:bg-[#191713] dark:text-[#f2ede5] font-['Inter'] antialiased">
-
-      {/* HEADER */}
-      <header className="sticky top-0 z-30 border-b border-[#e8dfd3] dark:border-[#403a32] bg-[#faf7f0]/95 dark:bg-[#191713]/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-3 md:px-6 py-2 flex items-center justify-between gap-4">
-
-          <a href="#overview" className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-full bg-[#87320d] text-white flex items-center justify-center">
+    <div className="min-h-screen bg-[#faf7f0] font-['Inter'] text-[#24201b] antialiased dark:bg-[#191713] dark:text-[#f2ede5]">
+      <header className={`sticky top-0 z-30 border-b ${line} bg-[#faf7f0]/95 backdrop-blur-sm dark:bg-[#191713]/95`}>
+        <div className={`${wrap} flex h-14 items-center justify-between gap-3`}>
+          <a href="#overview" className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#87320d] text-white">
               <Icon name="skillet" className="text-[18px]" />
-            </div>
-
-            <div className="flex flex-col">
-              <span className="font-['Playfair_Display'] text-[16px] font-bold leading-tight">
-                StockRoom
-              </span>
-              <span className="text-[9px] text-[#655e55] dark:text-[#c4b9aa]">
-                Savanna Grand Hotel · Kitchen Ops
-              </span>
-            </div>
+            </span>
+            <span className="font-bold">StockRoom</span>
           </a>
 
-          <nav className="hidden sm:flex items-center gap-5">
+          <nav className="hidden md:flex items-center gap-6">
             <a href="#overview" className={navLink}>Overview</a>
             <a href="#roles" className={navLink}>Roles</a>
             <a href="#contacts" className={navLink}>Contacts</a>
@@ -137,256 +129,101 @@ useEffect(() => {
             <button
               type="button"
               aria-label="Toggle color theme"
-              onClick={() => setDark(d => !d)}
-              className="w-9 h-9 rounded-full border border-[#e5ddd2] dark:border-[#494137] bg-white dark:bg-[#29251f] flex items-center justify-center hover:bg-[#f0eae0] dark:hover:bg-[#39332b] transition-colors"
+              onClick={() => setDark((d) => !d)}
+              className="flex h-10 w-10 items-center justify-center rounded-full"
             >
-              <Icon
-                name={dark ? 'light_mode' : 'dark_mode'}
-                className="text-[17px]"
-              />
+              <Icon name={dark ? 'light_mode' : 'dark_mode'} className="text-[20px]" />
             </button>
-
-            <Link
-              to="/portals"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#87320d] text-white text-[11px] font-semibold whitespace-nowrap hover:bg-[#692607] transition-colors"
-            >
-              Sign In / Register
+            <Link to="/portals" className={`${solidBtn} h-10 px-4 text-sm`}>
+              Sign in
             </Link>
           </div>
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-3 md:px-6 py-6 flex flex-col gap-8">
-
-        {/* HERO */}
-        <section
-          id="overview"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-        >
-          <div className="lg:col-span-7 flex flex-col gap-3">
-
-            <span className="w-fit px-3 py-1 rounded-full bg-[#a5eee5] text-[#003d39] text-[9px] font-semibold">
-              Real-Time Kitchen & Store Management
-            </span>
-
-            <h1 className="font-['Playfair_Display'] text-[30px] md:text-[36px] leading-[1.12] font-bold tracking-tight max-w-xl">
+      <main className={wrap}>
+        <section id="overview" className="grid scroll-mt-16 gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               One kitchen ledger from loading bay to pass.
             </h1>
-
-            <p className={`text-[12px] leading-[1.65] max-w-xl ${muted}`}>
-              StockRoom connects Managers, Storekeepers, Cooks, Chief Cooks,
-              and Suppliers in one shared Firebase-backed workspace—tracking
-              purchase agreements, arrival inspections, recipes, live cookable
-              portions, and kitchen waste per kg.
+            <p className={`mt-4 max-w-md text-base leading-relaxed ${muted}`}>
+              Deliveries, recipes, portions and waste, shared by your whole
+              kitchen and store team.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link to="/portals" className={primaryBtn}>
-                Open Sign In & Registration
-                <Icon name="arrow_forward" className="text-[15px]" />
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link to="/portals" className={`${solidBtn} h-12 px-6 text-sm`}>
+                Sign in or register
+                <Icon name="arrow_forward" className="text-[18px]" />
               </Link>
-
-              <a
-                href="#contacts"
-                className="inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full border border-[#ded5c9] dark:border-[#494137] bg-white dark:bg-[#29251f] text-[11px] font-semibold hover:bg-[#f2eee7] dark:hover:bg-[#39332b] transition-colors"
-              >
-                View Kitchen Contacts
+              <a href="#contacts" className="py-2 text-center text-sm font-semibold text-[#87320d] dark:text-[#edaa82] sm:px-3">
+                Contact the kitchen
               </a>
             </div>
           </div>
 
-          {/* HOW IT WORKS */}
-          <aside className="lg:col-span-5">
-            <article className={`${card} p-4 md:p-5 flex flex-col gap-4`}>
-              <h2 className="font-semibold text-[15px]">
-                How StockRoom Works
-              </h2>
-
-              <div className="flex flex-col gap-3">
-                {steps.map(s => (
-                  <div key={s.title} className="flex items-start gap-3">
-                    <Icon
-                      name={s.icon}
-                      className={`text-[17px] mt-0.5 ${s.color}`}
-                    />
-
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[11px] font-bold">
-                        {s.title}
-                      </span>
-                      <span className={`text-[10px] leading-[1.5] ${muted}`}>
-                        {s.text}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+          <div className={`divide-y divide-[#e8dfd3] border-y ${line} dark:divide-[#403a32]`}>
+            {steps.map((s) => (
+              <div key={s.title} className="flex gap-3 py-4">
+                <Icon name={s.icon} className={`text-[22px] ${s.color}`} />
+                <div>
+                  <h3 className="text-sm font-semibold">{s.title}</h3>
+                  <p className={`mt-1 text-[13px] leading-relaxed ${muted}`}>{s.text}</p>
+                </div>
               </div>
-            </article>
-          </aside>
+            ))}
+          </div>
         </section>
 
-        {/* ROLES */}
-        <section id="roles" className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <h2 className="font-['Playfair_Display'] text-[18px] font-bold">
-              Built for Every Kitchen & Store Role
-            </h2>
-
-            <p className={`text-[11px] ${muted}`}>
-              Each account sees only the tools and records needed for its station.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
-            {roles.map(r => (
-              <article
-                key={r.title}
-                className={`${card} p-4 flex flex-col gap-1.5 hover:shadow-sm transition-shadow`}
-              >
-                <Icon
-                  name={r.icon}
-                  className={`text-[21px] ${r.color}`}
-                />
-
-                <h3 className="text-[12px] font-bold">
-                  {r.title}
-                </h3>
-
-                <p className={`text-[10px] leading-[1.55] ${muted}`}>
-                  {r.text}
-                </p>
+        <section id="roles" className={`scroll-mt-16 border-t ${line} py-10`}>
+          <h2 className={h2}>Built for every role</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {roles.map((r) => (
+              <article key={r.title} className="flex gap-3 lg:flex-col">
+                <Icon name={r.icon} className={`text-[24px] ${r.color}`} />
+                <div>
+                  <h3 className="text-sm font-semibold">{r.title}</h3>
+                  <p className={`mt-1 text-[13px] leading-relaxed ${muted}`}>{r.text}</p>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* CONTACTS */}
-        <section id="contacts">
-          <article className={`${card} p-4 md:p-5 flex flex-col gap-3`}>
-            <div className="flex flex-col gap-1">
-              <h2 className="font-['Playfair_Display'] text-[18px] font-bold">
-                Kitchen & Store Contacts
-              </h2>
+        <section id="contacts" className={`scroll-mt-16 border-t ${line} py-10`}>
+          <h2 className={h2}>Contacts</h2>
+          <dl className={`${card} mt-6 grid gap-x-8 gap-y-5 p-5 sm:grid-cols-2 lg:grid-cols-4`}>
+            {contacts.map((c) => {
+              const href = contactHref(c.value)
 
-              <p className={`text-[10px] leading-relaxed ${muted}`}>
-                Reach the Savanna Grand Hotel operations team for supplier
-                onboarding, delivery gate access, or account help.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-              {contacts.map(c => (
-                <div
-                  key={c.label}
-                  className="p-3 rounded-md bg-[#f6f2eb] dark:bg-[#211e19] border border-[#e5ddd2] dark:border-[#494137] flex flex-col gap-1"
-                >
-                  <span className={`text-[9px] ${muted}`}>
-                    {c.label}
-                  </span>
-
-                  {c.name && (
-                    <span className="text-[11px] font-bold">
-                      {c.name}
-                    </span>
-                  )}
-
-                  <span
-                    className={`text-[10px] leading-relaxed ${
-                      c.plain
-                        ? ''
-                        : c.accent
-                          ? 'text-[#87320d] dark:text-[#edaa82]'
-                          : 'text-[#40382f] dark:text-[#e0d5c6]'
-                    }`}
-                  >
-                    {c.value}
-                  </span>
+              return (
+                <div key={c.label}>
+                  <dt className={`text-xs ${muted}`}>{c.label}</dt>
+                  <dd className="mt-1 break-words text-sm">
+                    {c.name && <span className="block font-semibold">{c.name}</span>}
+                    {href ? (
+                      <a href={href} className="inline-block py-1 text-[#87320d] dark:text-[#edaa82]">
+                        {c.value}
+                      </a>
+                    ) : (
+                      c.value
+                    )}
+                  </dd>
                 </div>
-              ))}
-            </div>
-          </article>
+              )
+            })}
+          </dl>
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="w-full bg-[#f3eee5] dark:bg-[#211e19] border-t border-[#e5ddd2] dark:border-[#494137] mt-2">
-        <div className="max-w-7xl mx-auto px-3 md:px-6 py-6 flex flex-col gap-5">
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6">
-
-            {/* BRAND */}
-            <div className="lg:col-span-5 flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#87320d] text-white flex items-center justify-center">
-                  <Icon name="skillet" className="text-[16px]" />
-                </div>
-
-                <div className="flex flex-col">
-                  <span className="font-['Playfair_Display'] text-[14px] font-bold">
-                    StockRoom
-                  </span>
-                  <span className={`text-[9px] ${muted}`}>
-                    Savanna Grand Hotel · Kitchen Ops
-                  </span>
-                </div>
-              </div>
-
-              <p className={`text-[10px] leading-relaxed max-w-sm ${muted}`}>
-                One kitchen ledger from loading bay to pass—connecting
-                Managers, Storekeepers, Cooks, Chief Cooks, and Suppliers.
-              </p>
-            </div>
-
-            {/* PORTALS */}
-            <div className="lg:col-span-3 flex flex-col gap-2">
-              <h2 className="text-[11px] font-bold">
-                Portals
-              </h2>
-
-              <nav className={`flex flex-col gap-2 text-[10px] ${muted}`}>
-                <a href="#overview" className="hover:text-[#87320d]">Overview & Contacts</a>
-                <Link to="/portals" className="hover:text-[#87320d]">Manager & Storekeeper Access</Link>
-                <Link to="/cook-access" className="hover:text-[#87320d]">Cook Register & Sign In</Link>
-                <Link to="/supplier-access" className="hover:text-[#87320d]">Supplier Register & Sign In</Link>
-              </nav>
-            </div>
-
-            {/* CONTACT DETAILS */}
-            <div className="lg:col-span-4 flex flex-col gap-2">
-              <h2 className="text-[11px] font-bold">
-                Kitchen & Store Desk
-              </h2>
-
-              <div className={`flex flex-col gap-2 text-[10px] ${muted}`}>
-                <span>
-                  Storekeeper · Peter Mwangi — +254 712 440 819
-                </span>
-                <span>
-                  Manager · Grace Wanjiku — +254 720 884 102
-                </span>
-                <span>
-                  ops@savannagrand.co.ke · Westlands, Nairobi
-                </span>
-                <span>
-                  Loading Gate Hours: 06:00–19:00 EAT
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* COPYRIGHT */}
-          <div className="pt-4 border-t border-[#ded5c9] dark:border-[#494137] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <span className={`text-[10px] ${muted}`}>
-              © 2026 StockRoom · Savanna Grand Hotel. All rights reserved.
-            </span>
-
-            <div className={`flex flex-wrap items-center gap-3 text-[9px] ${muted}`}>
-              <span>Role-Locked RBAC</span>
-              <span>·</span>
-              <span>Firebase Auth + Firestore</span>
-            </div>
-          </div>
+      <footer className={`border-t ${line}`}>
+        <div className={`${wrap} flex flex-col gap-4 py-6 text-xs ${muted} sm:flex-row sm:items-center sm:justify-between`}>
+          <span>© 2026 StockRoom · Savanna Grand Hotel</span>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/portals" className="py-1">All portals</Link>
+            <Link to="/cook-access" className="py-1">Cook sign in</Link>
+            <Link to="/supplier-access" className="py-1">Supplier sign in</Link>
+          </nav>
         </div>
       </footer>
     </div>

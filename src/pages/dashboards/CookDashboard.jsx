@@ -12,6 +12,8 @@ import {
 import { db } from "../../firebase/firebase";
 import DashboardLayout from "../../components/DashboardLayout";
 import { useAuth } from "../../context/AuthContext";
+import CookAssignments from "../../components/cook/CookAssignments";
+import CookChiefMessages from "../../components/cook/CookChiefMessages";
 
 const panel =
   "rounded-2xl border border-[#E9E1D5] bg-white shadow-sm dark:border-[#39352F] dark:bg-[#24211D]";
@@ -286,6 +288,16 @@ export default function CookDashboard() {
 
         {/* MAIN WORKSPACE */}
         <div className="space-y-6 xl:col-span-8">
+          <CookAssignments
+  userUid={user?.uid}
+  recipes={recipes}
+  onViewRecipe={(id) => {
+    setSelectedRecipeId(id);
+    document
+      .getElementById("recipe-example")
+      ?.scrollIntoView({ behavior: "smooth" });
+  }}
+/>
 
           {/* PUBLISHED MEALS */}
           <section id="cookable" className={`${panel} scroll-mt-24 p-5 sm:p-6`}>
@@ -725,20 +737,12 @@ export default function CookDashboard() {
             )}
           </section>
 
-          {/* MESSAGES PLACEHOLDER */}
-          <section className={`${panel} p-5`}>
-            <div className="flex items-center gap-2">
-              <span className="text-lg">✉</span>
-              <h3 className="font-bold text-[#3B261C] dark:text-[#F1E9DF]">
-                Kitchen Communication
-              </h3>
-            </div>
-
-            <p className={`mt-2 text-sm leading-6 ${muted}`}>
-              Manager and kitchen messaging will be available in the shared
-              communication workspace.
-            </p>
-          </section>
+                   {/* KITCHEN MESSAGES */}
+          <CookChiefMessages
+            userUid={user?.uid}
+            displayName={displayName}
+            recipes={recipes}
+          />
         </div>
       </div>
     </DashboardLayout>

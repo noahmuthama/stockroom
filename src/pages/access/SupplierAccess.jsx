@@ -1,14 +1,14 @@
-
+import AccessLayout from "../../components/AccessLayout";
 import RoleAccessForm from "../../components/RoleAccessForm";
 
 export default function SupplierAccess() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-5 dark:bg-slate-950">
+    <AccessLayout>
       <RoleAccessForm
         role="supplier"
         title="Supplier Access"
         allowRegistration={true}
       />
-    </div>
+    </AccessLayout>
   );
 }
