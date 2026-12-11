@@ -6,7 +6,7 @@ export default function SupplierAccess() {
     <AccessLayout>
       <RoleAccessForm
         role="supplier"
-        title="Supplier Access"
+        title="Book Keeper"
         allowRegistration={true}
       />
     </AccessLayout>

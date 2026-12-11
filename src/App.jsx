@@ -38,7 +38,7 @@ function PortalSelection() {
       path: "/cook-access",
     },
     {
-      title: "Supplier",
+      title: "Book Keeper",
       description: "Purchase agreements, delivery confirmations and payment records.",
       path: "/supplier-access",
     },
