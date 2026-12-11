@@ -50,8 +50,8 @@ const roles = [
   {
     icon: 'local_shipping',
     color: 'text-[#a46a18]',
-    title: 'Suppliers',
-    text: 'Register to receive Storekeeper contact details, chat directly, and fulfill Manager purchase agreements.',
+    title: 'Book Keeper',
+    text: 'Research on suppliers and feed the system what they actually sell providing background data from which a request order  message can be generated directly from manager to send to supplier contact area',
   },
 ]
 
